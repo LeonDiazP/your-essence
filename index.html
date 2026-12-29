@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>YOUR ESSENCE — Dress Your Identity</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f5f3ee;
+      color: #171717;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .announcement {
+      background: #171717;
+      color: #f5f3ee;
+      text-align: center;
+      padding: 10px;
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    header {
+      height: 88px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #dedbd4;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 35px;
+    }
+
+    nav a {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: opacity .3s;
+    }
+
+    nav a:hover {
+      opacity: .5;
+    }
+
+    .hero {
+      min-height: 650px;
+      background: #242321;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 8%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border: 1px solid #ffffff25;
+      border-radius: 50%;
+      right: -100px;
+      top: 70px;
+    }
+
+    .hero-content {
+      max-width: 650px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #c9bba6;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(65px, 10vw, 125px);
+      font-weight: 400;
+      line-height: .95;
+      letter-spacing: -5px;
+    }
+
+    .hero h1 span {
+      display: block;
+      font-style: italic;
+      color: #c9bba6;
+    }
+
+    .hero-description {
+      max-width: 390px;
+      margin-top: 35px;
+      color: #c8c6c1;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .hero-link {
+      display: inline-block;
+      margin-top: 35px;
+      border-bottom: 1px solid #c9bba6;
+      padding-bottom: 10px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      text-align: center;
+      padding: 115px 20px;
+    }
+
+    .intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(35px, 5vw, 55px);
+      font-weight: 400;
+      margin-bottom: 25px;
+    }
+
+    .intro p {
+      max-width: 570px;
+      margin: auto;
+      font-size: 13px;
+      line-height: 2.1;
+      color: #66635d;
+    }
+
+    .sections {
+      padding: 40px 7% 120px;
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 400;
+    }
+
+    .section-heading p {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #777;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 390px;
+      background: #dedbd4;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .4s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card:nth-child(1) {
+      background: #c7c0b5;
+    }
+
+    .card:nth-child(2) {
+      background: #b6b1a8;
+    }
+
+    .card:nth-child(3) {
+      background: #aaa49a;
+    }
+
+    .card-number {
+      position: absolute;
+      top: 25px;
+      left: 30px;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .statement {
+      background: #171717;
+      color: #f5f3ee;
+      padding: 110px 8%;
+      text-align: center;
+    }
+
+    .statement p {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: #c9bba6;
+      margin-bottom: 25px;
+    }
+
+    .statement h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6vw, 75px);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    footer {
+      background: #f5f3ee;
+      padding: 45px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer .logo {
+      font-size: 17px;
+    }
+
+    footer p {
+      color: #777;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 750px) {
+      header {
+        height: auto;
+        padding: 25px 6%;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      nav {
+        gap: 18px;
+      }
+
+      nav a {
+        font-size: 9px;
+      }
+
+      .hero {
+        min-height: 570px;
+        padding: 10% 7%;
+      }
+
+      .hero h1 {
+        letter-spacing: -3px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: 330px;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading p {
+        margin-top: 12px;
+      }
+
+      footer {
+        text-align: center;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    MORE THAN CLOTHING · A WAY OF EXPRESSION
+  </div>
+
+  <header>
+    <a href="#" class="logo">YOUR ESSENCE</a>
+
+    <nav>
+      <a href="#colecciones">Colecciones</a>
+      <a href="#personalizacion">Personalización</a>
+      <a href="#estilo">Estilo</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Discover your identity</p>
+
+        <h1>
+          YOUR
+          <span>ESSENCE.</span>
+        </h1>
+
+        <p class="hero-description">
+          La ropa es más que lo que llevas puesto.
+          Es una forma de expresión, una identidad
+          y una manera de mostrar quién eres.
+        </p>
+
+        <a href="#colecciones" class="hero-link">
+          Descubre nuestra propuesta →
+        </a>
+      </div>
+    </section>
+
+    <section class="intro">
+      <h2>Dress beyond the ordinary.</h2>
+
+      <p>
+        Creemos que cada persona tiene una esencia propia.
+        Nuestro propósito es ayudarte a descubrirla,
+        expresarla y llevarla a tu manera.
+      </p>
+    </section>
+
+    <section class="sections" id="colecciones">
+      <div class="section-heading">
+        <h2>Explore YOUR ESSENCE</h2>
+        <p>THREE WAYS TO EXPRESS YOURSELF</p>
+      </div>
+
+      <div class="cards">
+        <a href="#colecciones" class="card">
+          <span class="card-number">01 / COLLECTIONS</span>
+          <h3>Colecciones</h3>
+          <p>Descubre nuevas propuestas.</p>
+        </a>
+
+        <a href="#personalizacion" class="card">
+          <span class="card-number">02 / CUSTOMIZE</span>
+          <h3>Personalización</h3>
+          <p>Hazlo parte de tu identidad.</p>
+        </a>
+
+        <a href="#estilo" class="card">
+          <span class="card-number">03 / JOURNAL</span>
+          <h3>Estilo</h3>
+          <p>Explora nuevas formas de vestir.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="statement" id="personalizacion">
+      <p>YOUR IDENTITY. YOUR RULES.</p>
+      <h2>No se trata de seguir un estilo.<br>Se trata de encontrar el tuyo.</h2>
+    </section>
+
+    <section class="intro" id="estilo">
+      <h2>The Style Journal</h2>
+      <p>
+        Un espacio para explorar tendencias,
+        descubrir combinaciones y ampliar
+        tu manera de entender la moda.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo">YOUR ESSENCE</div>
+    <p>© 2026 YOUR ESSENCE. ALL RIGHTS RESERVED.</p>
+    <p>DRESS YOUR IDENTITY.</p>
+  </footer>
+
+</body>
+</html>
