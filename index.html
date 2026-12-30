@@ -141,15 +141,26 @@ const spanishPhrases = [
 ];
 const originalTextNodes = new WeakMap();
 const originalAttributes = new WeakMap();
+const sortedSpanishPhrases = [...spanishPhrases].sort((a,b)=>b[0].length-a[0].length);
 let currentLanguage = 'en';
 let translatingNow = false;
 function replaceWholePhrase(source,from,to){const lower=source.toLowerCase(),needle=from.toLowerCase();let cursor=0,result='',found;const word=ch=>!!ch&&/[A-Za-z0-9]/.test(ch);while((found=lower.indexOf(needle,cursor))!==-1){const before=found?source[found-1]:'';const after=source[found+needle.length]||'';const leftOk=!word(before)||!word(from[0]);const rightOk=!word(after)||!word(from[from.length-1]);if(leftOk&&rightOk){result+=source.slice(cursor,found)+to;cursor=found+needle.length;}else{result+=source.slice(cursor,found+1);cursor=found+1;}}return result+source.slice(cursor);}
-function translateSpanish(value){let out=value;for(const [from,to] of [...spanishPhrases].sort((a,b)=>b[0].length-a[0].length)){out=replaceWholePhrase(out,from,to);}return out;}
-function applyLanguage(lang){if(translatingNow)return;translatingNow=true;currentLanguage=lang;document.documentElement.lang=lang;document.title=lang==='es'?'YOUR ESSENCE — Viste tu identidad':'YOUR ESSENCE — Dress Your Identity';const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);const original=originalTextNodes.get(node);node.nodeValue=lang==='es'?translateSpanish(original):original;}document.querySelectorAll('[placeholder],[title],[aria-label],[alt]').forEach(el=>{['placeholder','title','aria-label','alt'].forEach(attr=>{if(!el.hasAttribute(attr))return;let bag=originalAttributes.get(el);if(!bag){bag={};originalAttributes.set(el,bag);}if(!(attr in bag))bag[attr]=el.getAttribute(attr);el.setAttribute(attr,lang==='es'?translateSpanish(bag[attr]):bag[attr]);});});const sw=document.getElementById('languageSwitch');if(sw)sw.textContent=lang==='es'?'ES / EN':'EN / ES';translatingNow=false;}
-function chooseLanguage(lang){localStorage.setItem('yourEssenceLanguage',lang);applyLanguage(lang);document.getElementById('languageOverlay').classList.remove('open');}
-function openLanguageChoice(){document.getElementById('languageOverlay').classList.add('open');}
-function initLanguage(){const saved=localStorage.getItem('yourEssenceLanguage');if(saved==='es'||saved==='en'){applyLanguage(saved);}else{document.getElementById('languageOverlay').classList.add('open');}}
-const languageObserver=new MutationObserver(()=>{if(currentLanguage==='es'&&!translatingNow)applyLanguage('es');});
+function translateSpanish(value){let out=value;for(const [from,to] of sortedSpanishPhrases)out=replaceWholePhrase(out,from,to);return out;}
+function translateSubtree(root,lang){
+ if(!root)return;
+ if(root.nodeType===Node.TEXT_NODE){if(!originalTextNodes.has(root))originalTextNodes.set(root,root.nodeValue);const original=originalTextNodes.get(root);root.nodeValue=lang==='es'?translateSpanish(original):original;return;}
+ if(root.nodeType!==Node.ELEMENT_NODE&&root!==document.body)return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+ while((node=walker.nextNode())){if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);const original=originalTextNodes.get(node);node.nodeValue=lang==='es'?translateSpanish(original):original;}
+ if(root.nodeType===Node.ELEMENT_NODE&&root.matches('[placeholder],[title],[aria-label],[alt]'))translateAttributes(root,lang);
+ if(root.querySelectorAll)root.querySelectorAll('[placeholder],[title],[aria-label],[alt]').forEach(el=>translateAttributes(el,lang));
+}
+function translateAttributes(el,lang){['placeholder','title','aria-label','alt'].forEach(attr=>{if(!el.hasAttribute(attr))return;let bag=originalAttributes.get(el);if(!bag){bag={};originalAttributes.set(el,bag);}if(!(attr in bag))bag[attr]=el.getAttribute(attr);el.setAttribute(attr,lang==='es'?translateSpanish(bag[attr]):bag[attr]);});}
+function applyLanguage(lang){if(translatingNow)return;translatingNow=true;try{currentLanguage=lang;document.documentElement.lang=lang;document.title=lang==='es'?'YOUR ESSENCE — Viste tu identidad':'YOUR ESSENCE — Dress Your Identity';translateSubtree(document.body,lang);const sw=document.getElementById('languageSwitch');if(sw)sw.textContent=lang==='es'?'ES / EN':'EN / ES';}finally{translatingNow=false;}}
+function chooseLanguage(lang){if(lang!=='es'&&lang!=='en')return;const overlay=document.getElementById('languageOverlay');const buttons=overlay?overlay.querySelectorAll('button'):[];buttons.forEach(b=>b.disabled=true);try{try{localStorage.setItem('yourEssenceLanguage',lang);}catch(e){}applyLanguage(lang);if(overlay)overlay.classList.remove('open');}finally{buttons.forEach(b=>b.disabled=false);}}
+function openLanguageChoice(){const overlay=document.getElementById('languageOverlay');if(overlay)overlay.classList.add('open');}
+function initLanguage(){let saved=null;try{saved=localStorage.getItem('yourEssenceLanguage');}catch(e){}if(saved==='es'||saved==='en'){applyLanguage(saved);}else{const overlay=document.getElementById('languageOverlay');if(overlay)overlay.classList.add('open');}}
+const languageObserver=new MutationObserver(records=>{if(currentLanguage!=='es'||translatingNow)return;for(const record of records){for(const added of record.addedNodes){if(added.nodeType===Node.ELEMENT_NODE||added.nodeType===Node.TEXT_NODE)translateSubtree(added,'es');}}});
 languageObserver.observe(document.body,{childList:true,subtree:true});
 initLanguage();
 renderProducts();updateCart();
