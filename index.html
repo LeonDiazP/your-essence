@@ -145,6 +145,26 @@ footer p{font-size:9px;letter-spacing:1.5px;color:var(--muted)}
 .collection-note p{font:400 30px var(--serif);margin-bottom:15px}
 .collection-note span{font-size:10px;color:var(--muted)}
 
+/* COLLECTION IDENTITIES — same layout, distinct visual palettes */
+body[data-collection="pace"]{--background:#f1f0ec;--ink:#171717;--muted:#77736c;--line:#d7d5d0}
+body[data-collection="pace"] .collection-intro,
+body[data-collection="pace"] #product-page{background:#f1f0ec}
+body[data-collection="helios"]{--background:#f2f0e9;--ink:#243c54;--muted:#687987;--line:#d6dce0}
+body[data-collection="helios"] .announcement{background:#243c54}
+body[data-collection="helios"] .collection-intro,
+body[data-collection="helios"] #product-page{background:#f2f0e9}
+body[data-collection="helios"] .product-tag{background:#f2f0e9;color:#243c54}
+body[data-collection="less"]{--background:#f3efe6;--ink:#55483d;--muted:#8b7968;--line:#ded1bd}
+body[data-collection="less"] .announcement{background:#55483d}
+body[data-collection="less"] .collection-intro,
+body[data-collection="less"] #product-page{background:#f3efe6}
+body[data-collection="less"] .product-tag{background:#f3efe6;color:#55483d}
+.collection-hero{background:#333}
+.collection-intro{transition:background .3s,color .3s}
+.product-description .add-button{background:var(--ink);border-color:var(--ink)}
+.product-description .shop-look{border-color:var(--ink);color:var(--ink)}
+.product-description .shop-look:hover{background:var(--ink);color:var(--background)}
+
 /* PRODUCT DETAIL */
 .back-link{display:inline-block;margin:30px 7%;font-size:10px;letter-spacing:1px}
 .product-detail{
@@ -420,7 +440,7 @@ footer p{font-size:9px;letter-spacing:1.5px;color:var(--muted)}
       </div>
       <div class="sizes" id="product-sizes"></div>
 
-      <button class="add-button" onclick="notifyProduct()">CONSULT AVAILABILITY</button>
+      <button class="add-button" onclick="notifyProduct()">CONSULT BY WHATSAPP</button>
       <button class="shop-look" onclick="shopTheLook()">SHOP THE LOOK ↗</button>
 
       <div class="product-extras">
@@ -619,6 +639,10 @@ footer p{font-size:9px;letter-spacing:1.5px;color:var(--muted)}
 </div>
 
 <script>
+// Sustituye este texto por tu número con código de país, sin +, espacios ni guiones.
+// Ejemplo de formato para México: 521XXXXXXXXXX
+const WHATSAPP_NUMBER = "525549368539";
+
 const collections = {
   pace:{
     name:"PACE",
@@ -715,6 +739,7 @@ function goHome(){showPage("home")}
 
 function openCollection(id){
   currentCollection=id;
+  document.body.dataset.collection=id;
   const c=collections[id];
   document.getElementById("collection-name").textContent=c.name+".";
   document.getElementById("collection-category").textContent=c.category;
@@ -753,6 +778,7 @@ function openCollection(id){
 
 function openProduct(index){
   currentProduct=index;
+  document.body.dataset.collection=currentCollection;
   const p=collections[currentCollection].products[index];
   const c=collections[currentCollection];
 
@@ -821,9 +847,22 @@ function notifyProduct(){
     return;
   }
   const p=collections[currentCollection].products[currentProduct];
+  const c=collections[currentCollection];
   const color=colorsByCollection[currentCollection][selectedColor].name;
-  const message=`Hola, quisiera consultar la disponibilidad de ${p[0]}. Talla: ${selectedSize}. Color: ${color}.`;
-  window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
+  if(!WHATSAPP_NUMBER || WHATSAPP_NUMBER==="PON_AQUI_TU_NUMERO"){
+    alert("Antes de publicar la página, agrega tu número de WhatsApp en la línea WHATSAPP_NUMBER del código.");
+    return;
+  }
+  const message=`Hola, estoy interesado en un producto de YOUR ESSENCE.
+
+Colección: ${c.name}
+Producto: ${p[0]}
+Clasificación: ${p[1]}
+Talla: ${selectedSize}
+Color: ${color}
+
+¿Me podrían proporcionar más información sobre su disponibilidad y el proceso de compra?`;
+  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
 }
 
 function shopTheLook(){
