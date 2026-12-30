@@ -2,427 +2,824 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">
-  <title>YOUR ESSENCE — Dress Your Identity</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>YOUR ESSENCE — Dress Your Identity</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+:root {
+  --cream: #f5f3ee;
+  --black: #171717;
+  --muted: #77736c;
+  --line: #dedbd4;
+}
 
-    html {
-      scroll-behavior: smooth;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body {
-      background: #f5f3ee;
-      color: #171717;
-      font-family: 'DM Sans', sans-serif;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: 'DM Sans', sans-serif;
+}
 
-    .announcement {
-      background: #171717;
-      color: #f5f3ee;
-      text-align: center;
-      padding: 10px;
-      font-size: 10px;
-      letter-spacing: 3px;
-    }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-    header {
-      height: 88px;
-      padding: 0 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #dedbd4;
-    }
+img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
 
-    .logo {
-      font-size: 21px;
-      font-weight: 600;
-      letter-spacing: 5px;
-    }
+.announcement {
+  background: var(--black);
+  color: var(--cream);
+  text-align: center;
+  padding: 11px;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
 
-    nav {
-      display: flex;
-      gap: 35px;
-    }
+header {
+  min-height: 85px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
 
-    nav a {
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      transition: opacity .3s;
-    }
+.logo {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 5px;
+}
 
-    nav a:hover {
-      opacity: .5;
-    }
+nav {
+  display: flex;
+  gap: 30px;
+}
 
-    .hero {
-      min-height: 650px;
-      background: #242321;
-      color: white;
-      display: flex;
-      align-items: center;
-      padding: 8%;
-      position: relative;
-      overflow: hidden;
-    }
+nav a {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 480px;
-      height: 480px;
-      border: 1px solid #ffffff25;
-      border-radius: 50%;
-      right: -100px;
-      top: 70px;
-    }
+nav a:hover,
+.text-link:hover {
+  opacity: .55;
+}
 
-    .hero-content {
-      max-width: 650px;
-      position: relative;
-      z-index: 1;
-    }
+.hero {
+  min-height: 650px;
+  padding: 8%;
+  background: #252421;
+  color: white;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
 
-    .eyebrow {
-      font-size: 10px;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      color: #c9bba6;
-      margin-bottom: 30px;
-    }
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border: 1px solid #ffffff25;
+  border-radius: 50%;
+  right: -120px;
+  top: 60px;
+}
 
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(65px, 10vw, 125px);
-      font-weight: 400;
-      line-height: .95;
-      letter-spacing: -5px;
-    }
+.hero-content {
+  max-width: 700px;
+  position: relative;
+  z-index: 1;
+}
 
-    .hero h1 span {
-      display: block;
-      font-style: italic;
-      color: #c9bba6;
-    }
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #c9bba6;
+  margin-bottom: 28px;
+}
 
-    .hero-description {
-      max-width: 390px;
-      margin-top: 35px;
-      color: #c8c6c1;
-      font-size: 13px;
-      line-height: 2;
-    }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(65px, 11vw, 130px);
+  font-weight: 400;
+  line-height: .9;
+  letter-spacing: -5px;
+}
 
-    .hero-link {
-      display: inline-block;
-      margin-top: 35px;
-      border-bottom: 1px solid #c9bba6;
-      padding-bottom: 10px;
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
+.hero h1 span {
+  display: block;
+  font-style: italic;
+  color: #c9bba6;
+}
 
-    .intro {
-      text-align: center;
-      padding: 115px 20px;
-    }
+.hero-description {
+  max-width: 410px;
+  margin-top: 35px;
+  color: #ccc9c2;
+  font-size: 13px;
+  line-height: 2;
+}
 
-    .intro h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(35px, 5vw, 55px);
-      font-weight: 400;
-      margin-bottom: 25px;
-    }
+.text-link {
+  display: inline-block;
+  margin-top: 35px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid currentColor;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: opacity .3s;
+}
 
-    .intro p {
-      max-width: 570px;
-      margin: auto;
-      font-size: 13px;
-      line-height: 2.1;
-      color: #66635d;
-    }
+.intro {
+  text-align: center;
+  padding: 110px 20px;
+}
 
-    .sections {
-      padding: 40px 7% 120px;
-    }
+.intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(35px, 5vw, 58px);
+  margin-bottom: 24px;
+}
 
-    .section-heading {
-      margin-bottom: 35px;
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-    }
+.intro p {
+  max-width: 580px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2.1;
+}
 
-    .section-heading h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 42px;
-      font-weight: 400;
-    }
+.section {
+  padding: 55px 7% 110px;
+}
 
-    .section-heading p {
-      font-size: 10px;
-      letter-spacing: 2px;
-      color: #777;
-    }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 35px;
+  gap: 20px;
+}
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 400;
+}
 
-    .card {
-      min-height: 390px;
-      background: #dedbd4;
-      display: flex;
-      flex-direction: column;
-      justify-content: end;
-      padding: 30px;
-      position: relative;
-      overflow: hidden;
-      transition: transform .4s;
-    }
+.section-heading p {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
 
-    .card:hover {
-      transform: translateY(-6px);
-    }
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
 
-    .card:nth-child(1) {
-      background: #c7c0b5;
-    }
+.collection-card {
+  position: relative;
+  height: 490px;
+  overflow: hidden;
+  color: white;
+  background: #aaa;
+}
 
-    .card:nth-child(2) {
-      background: #b6b1a8;
-    }
+.collection-card img {
+  height: 100%;
+  transition: transform .8s;
+}
 
-    .card:nth-child(3) {
-      background: #aaa49a;
-    }
+.collection-card:hover img {
+  transform: scale(1.06);
+}
 
-    .card-number {
-      position: absolute;
-      top: 25px;
-      left: 30px;
-      font-size: 11px;
-      letter-spacing: 2px;
-    }
+.collection-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, #000a);
+}
 
-    .card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 38px;
-      font-weight: 400;
-      margin-bottom: 10px;
-    }
+.collection-info {
+  position: absolute;
+  z-index: 1;
+  bottom: 30px;
+  left: 28px;
+}
 
-    .card p {
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
+.collection-info small {
+  font-size: 9px;
+  letter-spacing: 3px;
+}
 
-    .statement {
-      background: #171717;
-      color: #f5f3ee;
-      padding: 110px 8%;
-      text-align: center;
-    }
+.collection-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 43px;
+  font-weight: 400;
+  margin: 10px 0;
+}
 
-    .statement p {
-      font-size: 10px;
-      letter-spacing: 4px;
-      color: #c9bba6;
-      margin-bottom: 25px;
-    }
+.collection-info p {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
 
-    .statement h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(38px, 6vw, 75px);
-      font-weight: 400;
-      line-height: 1.2;
-    }
+.collection-info span {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid white;
+  padding-bottom: 8px;
+}
 
-    footer {
-      background: #f5f3ee;
-      padding: 45px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
+/* COLECCIONES INDIVIDUALES */
 
-    footer .logo {
-      font-size: 17px;
-    }
+.collection-page {
+  padding: 100px 7%;
+  scroll-margin-top: 20px;
+}
 
-    footer p {
-      color: #777;
-      font-size: 10px;
-      letter-spacing: 1px;
-    }
+.collection-header {
+  text-align: center;
+  margin-bottom: 65px;
+}
 
-    @media (max-width: 750px) {
-      header {
-        height: auto;
-        padding: 25px 6%;
-        flex-direction: column;
-        gap: 22px;
-      }
+.collection-header .eyebrow {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
 
-      nav {
-        gap: 18px;
-      }
+.collection-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(65px, 12vw, 125px);
+  font-weight: 400;
+  line-height: 1;
+}
 
-      nav a {
-        font-size: 9px;
-      }
+.collection-header p {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
 
-      .hero {
-        min-height: 570px;
-        padding: 10% 7%;
-      }
+.collection-description {
+  max-width: 650px;
+  margin: 0 auto 65px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 2;
+  color: #666;
+}
 
-      .hero h1 {
-        letter-spacing: -3px;
-      }
+.collection-visual {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 18px;
+  min-height: 500px;
+}
 
-      .cards {
-        grid-template-columns: 1fr;
-      }
+.collection-visual img {
+  height: 100%;
+  min-height: 500px;
+}
 
-      .card {
-        min-height: 330px;
-      }
+.collection-side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 18px;
+}
 
-      .section-heading {
-        display: block;
-      }
+.collection-side img {
+  height: 241px;
+}
 
-      .section-heading p {
-        margin-top: 12px;
-      }
+.collection-note {
+  padding: 65px 20px;
+  text-align: center;
+}
 
-      footer {
-        text-align: center;
-        flex-direction: column;
-      }
-    }
-  </style>
+.collection-note h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+
+.collection-note p {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+/* PACE */
+
+.pace {
+  background: #e8e5df;
+}
+
+.pace .collection-header h2 {
+  letter-spacing: -5px;
+  font-weight: 500;
+}
+
+.pace .collection-visual img {
+  filter: saturate(.75);
+}
+
+/* HELIOS */
+
+.helios {
+  background: #eee9df;
+}
+
+.helios .collection-header h2 {
+  color: #8b704b;
+  letter-spacing: 5px;
+}
+
+.helios .collection-visual img {
+  filter: sepia(.12);
+}
+
+.helios .collection-note h3 {
+  color: #8b704b;
+}
+
+.classifications {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 850px;
+  margin: 60px auto 0;
+}
+
+.classification {
+  padding: 40px 25px;
+  border: 1px solid #c9bda9;
+  text-align: center;
+}
+
+.classification h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 400;
+  margin-bottom: 14px;
+}
+
+.classification p {
+  font-size: 11px;
+  line-height: 1.9;
+  color: #777;
+}
+
+/* LESS */
+
+.less {
+  background: #e9e9e7;
+}
+
+.less .collection-header h2 {
+  letter-spacing: 10px;
+  font-size: clamp(55px, 10vw, 105px);
+}
+
+.less .collection-description {
+  color: #555;
+}
+
+.less .collection-visual img {
+  filter: grayscale(1);
+}
+
+.less .collection-note h3 {
+  letter-spacing: 3px;
+}
+
+/* OTRAS SECCIONES */
+
+.statement {
+  background: var(--black);
+  color: var(--cream);
+  text-align: center;
+  padding: 110px 8%;
+}
+
+.statement p {
+  color: #c9bba6;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.statement h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 6vw, 72px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.journal {
+  padding: 110px 7%;
+  text-align: center;
+}
+
+.journal h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.journal p {
+  max-width: 550px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+footer {
+  padding: 45px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+}
+
+footer p {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.back-top {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+  header {
+    padding: 25px 5%;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  nav {
+    gap: 17px;
+  }
+
+  nav a {
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 570px;
+  }
+
+  .collection-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-card {
+    height: 420px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-heading p {
+    margin-top: 12px;
+  }
+
+  .collection-page {
+    padding: 75px 6%;
+  }
+
+  .collection-visual {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-visual img {
+    min-height: 350px;
+  }
+
+  .collection-side img {
+    height: 250px;
+  }
+
+  .classifications {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="announcement">
-    MORE THAN CLOTHING · A WAY OF EXPRESSION
+<div class="announcement">
+  MORE THAN CLOTHING · A WAY OF EXPRESSION
+</div>
+
+<header id="top">
+  <a href="#top" class="logo">YOUR ESSENCE</a>
+
+  <nav>
+    <a href="#colecciones">Collections</a>
+    <a href="#personalizacion">Customize</a>
+    <a href="#estilo">Journal</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- PORTADA PRINCIPAL -->
+
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">Discover your identity</p>
+
+    <h1>YOUR <span>ESSENCE.</span></h1>
+
+    <p class="hero-description">
+      La ropa es más que lo que llevas puesto.
+      Es una forma de expresión, una identidad
+      y una manera de mostrar quién eres.
+    </p>
+
+    <a href="#colecciones" class="text-link">
+      Discover our collections →
+    </a>
+  </div>
+</section>
+
+<section class="intro">
+  <h2>Dress beyond the ordinary.</h2>
+
+  <p>
+    Creemos que cada persona tiene una esencia propia.
+    Nuestro propósito es ayudarte a descubrirla,
+    expresarla y llevarla a tu manera.
+  </p>
+</section>
+
+<!-- LAS TRES COLECCIONES -->
+
+<section class="section" id="colecciones">
+
+  <div class="section-heading">
+    <h2>Our Collections</h2>
+    <p>THREE WAYS TO EXPRESS YOURSELF</p>
   </div>
 
-  <header>
-    <a href="#" class="logo">YOUR ESSENCE</a>
+  <div class="collection-grid">
 
-    <nav>
-      <a href="#colecciones">Colecciones</a>
-      <a href="#personalizacion">Personalización</a>
-      <a href="#estilo">Estilo</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">Discover your identity</p>
-
-        <h1>
-          YOUR
-          <span>ESSENCE.</span>
-        </h1>
-
-        <p class="hero-description">
-          La ropa es más que lo que llevas puesto.
-          Es una forma de expresión, una identidad
-          y una manera de mostrar quién eres.
-        </p>
-
-        <a href="#colecciones" class="hero-link">
-          Descubre nuestra propuesta →
-        </a>
+    <a href="#pace" class="collection-card">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" alt="Estética urbana PACE">
+      <div class="collection-info">
+        <small>01 / URBAN CORE</small>
+        <h3>PACE</h3>
+        <p>Movement. Identity. Attitude.</p>
+        <span>EXPLORE COLLECTION →</span>
       </div>
-    </section>
+    </a>
 
-    <section class="intro">
-      <h2>Dress beyond the ordinary.</h2>
+    <a href="#helios" class="collection-card">
+      <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85" alt="Estética elegante HELIOS">
+      <div class="collection-info">
+        <small>02 / SMART CASUAL</small>
+        <h3>HELIOS</h3>
+        <p>Elegance. Confidence. Light.</p>
+        <span>EXPLORE COLLECTION →</span>
+      </div>
+    </a>
 
+    <a href="#less" class="collection-card">
+      <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1000&q=85" alt="Estética minimalista LESS">
+      <div class="collection-info">
+        <small>03 / MINIMALISM</small>
+        <h3>LESS</h3>
+        <p>Simplicity. Essential. Purpose.</p>
+        <span>EXPLORE COLLECTION →</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- PACE -->
+
+<section class="collection-page pace" id="pace">
+
+  <div class="collection-header">
+    <p class="eyebrow">YOUR ESSENCE / COLLECTION 01</p>
+    <h2>PACE.</h2>
+    <p>URBAN CORE</p>
+  </div>
+
+  <p class="collection-description">
+    Una colección inspirada en la cultura urbana,
+    el movimiento y la autenticidad.
+    Prendas oversized que combinan comodidad,
+    personalidad y una identidad propia.
+  </p>
+
+  <div class="collection-visual">
+
+    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85" alt="PACE Urban Core">
+
+    <div class="collection-side">
+      <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=85" alt="Inspiración de prendas urbanas">
+
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85" alt="Inspiración de estilo PACE">
+    </div>
+
+  </div>
+
+  <div class="collection-note">
+    <h3>Move at your own pace.</h3>
+    <p>OVERSIZED FIT · URBAN INSPIRATION · EVERYDAY EXPRESSION</p>
+  </div>
+
+</section>
+
+<!-- HELIOS -->
+
+<section class="collection-page helios" id="helios">
+
+  <div class="collection-header">
+    <p class="eyebrow">YOUR ESSENCE / COLLECTION 02</p>
+    <h2>HELIOS.</h2>
+    <p>SMART CASUAL</p>
+  </div>
+
+  <p class="collection-description">
+    Una interpretación contemporánea de la elegancia.
+    HELIOS combina prendas versátiles, detalles
+    sofisticados y una estética que transmite
+    seguridad sin necesidad de exagerar.
+  </p>
+
+  <div class="collection-visual">
+
+    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85" alt="HELIOS Smart Casual">
+
+    <div class="collection-side">
+      <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=900&q=85" alt="Inspiración Smart Casual">
+
+      <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=85" alt="Inspiración de prendas HELIOS">
+    </div>
+
+  </div>
+
+  <div class="classifications">
+
+    <div class="classification">
+      <h4>CLASSIC</h4>
       <p>
-        Creemos que cada persona tiene una esencia propia.
-        Nuestro propósito es ayudarte a descubrirla,
-        expresarla y llevarla a tu manera.
+        Elegancia discreta, atemporal y sencilla.
+        Prendas esenciales con una presencia natural.
       </p>
-    </section>
+    </div>
 
-    <section class="sections" id="colecciones">
-      <div class="section-heading">
-        <h2>Explore YOUR ESSENCE</h2>
-        <p>THREE WAYS TO EXPRESS YOURSELF</p>
-      </div>
-
-      <div class="cards">
-        <a href="#colecciones" class="card">
-          <span class="card-number">01 / COLLECTIONS</span>
-          <h3>Colecciones</h3>
-          <p>Descubre nuevas propuestas.</p>
-        </a>
-
-        <a href="#personalizacion" class="card">
-          <span class="card-number">02 / CUSTOMIZE</span>
-          <h3>Personalización</h3>
-          <p>Hazlo parte de tu identidad.</p>
-        </a>
-
-        <a href="#estilo" class="card">
-          <span class="card-number">03 / JOURNAL</span>
-          <h3>Estilo</h3>
-          <p>Explora nuevas formas de vestir.</p>
-        </a>
-      </div>
-    </section>
-
-    <section class="statement" id="personalizacion">
-      <p>YOUR IDENTITY. YOUR RULES.</p>
-      <h2>No se trata de seguir un estilo.<br>Se trata de encontrar el tuyo.</h2>
-    </section>
-
-    <section class="intro" id="estilo">
-      <h2>The Style Journal</h2>
+    <div class="classification">
+      <h4>REFINED</h4>
       <p>
-        Un espacio para explorar tendencias,
-        descubrir combinaciones y ampliar
-        tu manera de entender la moda.
+        Más carácter a través de texturas,
+        contrastes y detalles cuidadosamente elegidos.
       </p>
-    </section>
-  </main>
+    </div>
 
-  <footer>
-    <div class="logo">YOUR ESSENCE</div>
-    <p>© 2026 YOUR ESSENCE. ALL RIGHTS RESERVED.</p>
-    <p>DRESS YOUR IDENTITY.</p>
-  </footer>
+  </div>
+
+  <div class="collection-note">
+    <h3>YOU CAN'T TEACH THE SUN TO SHINE.</h3>
+    <p>CONFIDENCE · ELEGANCE · CHARACTER</p>
+  </div>
+
+</section>
+
+<!-- LESS -->
+
+<section class="collection-page less" id="less">
+
+  <div class="collection-header">
+    <p class="eyebrow">YOUR ESSENCE / COLLECTION 03</p>
+    <h2>LESS.</h2>
+    <p>MINIMALISM</p>
+  </div>
+
+  <p class="collection-description">
+    Menos elementos, más intención.
+    LESS encuentra su identidad en la simplicidad,
+    las prendas esenciales y los diseños que
+    no necesitan llamar la atención para destacar.
+  </p>
+
+  <div class="collection-visual">
+
+    <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1200&q=85" alt="LESS Minimalism">
+
+    <div class="collection-side">
+      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Playeras básicas">
+
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85" alt="Inspiración minimalista">
+    </div>
+
+  </div>
+
+  <div class="collection-note">
+    <h3>NOTHING MORE, NOTHING LESS.</h3>
+    <p>ESSENTIAL GARMENTS · SIMPLE DESIGN · TIMELESS STYLE</p>
+  </div>
+
+</section>
+
+<!-- PERSONALIZACIÓN -->
+
+<section class="statement" id="personalizacion">
+  <p>YOUR IDENTITY. YOUR RULES.</p>
+
+  <h2>
+    No se trata de seguir un estilo.<br>
+    Se trata de encontrar el tuyo.
+  </h2>
+
+  <a href="#colecciones" class="text-link">
+    EXPLORE YOUR POSSIBILITIES →
+  </a>
+</section>
+
+<!-- JOURNAL -->
+
+<section class="journal" id="estilo">
+  <p class="eyebrow">YOUR ESSENCE / JOURNAL</p>
+
+  <h2>The Style Journal</h2>
+
+  <p>
+    Un espacio para explorar tendencias,
+    descubrir combinaciones y ampliar
+    tu manera de entender la moda.
+    Aprende a construir tu propio estilo.
+  </p>
+
+  <a href="#colecciones" class="text-link">
+    EXPLORE THE COLLECTIONS →
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <a href="#top" class="logo">YOUR ESSENCE</a>
+
+  <p>© 2026 YOUR ESSENCE. ALL RIGHTS RESERVED.</p>
+
+  <a href="#top" class="back-top">BACK TO TOP ↑</a>
+</footer>
 
 </body>
 </html>
